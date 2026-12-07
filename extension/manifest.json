@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Visualizzatore Fattura Elettronica",
+  "version": "1.5.0",
+  "description": "Mostra le fatture elettroniche XML (FatturaPA) in formato leggibile, senza bisogno del foglio di stile XSLT.",
+  "author": "Francesco Ventura",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Apri una fattura XML / P7M"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "render.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "render.js",
+        "xslt-shim.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    }
+  ],
+  "permissions": [
+    "storage"
+  ]
+}

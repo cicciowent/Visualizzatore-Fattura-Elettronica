@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!-- Visualizzatore Fattura Elettronica - Copyright (C) 2026 Francesco Ventura - GPL-3.0-or-later -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visualizzatore Fattura Elettronica</title>
+<style id="fe-css"></style>
+<style>
+  .drop{max-width:680px;margin:60px auto;padding:48px 32px;text-align:center;background:#fff;border:2px dashed #b9c3c9;border-radius:14px;transition:.15s}
+  .drop.over{border-color:#337ab7;background:#eaf2fa}
+  .drop h1{font-size:22px;margin:0 0 6px}
+  .drop p{color:#6b7380;margin:6px 0 20px}
+  .drop label{display:inline-block;background:#337ab7;color:#fff;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:600}
+  #file{display:none}
+  .note{font-size:12px;color:#6b7380;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="fe-toolbar" id="bar" style="display:none">
+  <span class="t" id="fname"></span>
+  <label for="file2">Apri un altro file</label><input type="file" id="file2" accept=".xml,.p7m" style="display:none">
+  <button type="button" id="fe-logo" style="display:none">Aggiungi logo</button>
+  <button type="button" id="fe-style">Stile moderno</button>
+  <button type="button" id="fe-toggle">Mostra XML</button>
+  <button type="button" id="fe-print">Stampa / PDF</button>
+</div>
+<div class="drop" id="drop">
+  <h1>Visualizzatore Fattura Elettronica</h1>
+  <p>Trascina qui un file <b>.xml</b> o <b>.xml.p7m</b> (firmato), oppure</p>
+  <label for="file">Scegli file</label>
+  <input type="file" id="file" accept=".xml,.p7m">
+  <div class="note">Il file viene letto solo nel browser: nulla viene inviato in rete.</div>
+</div>
+<div class="fe-page" id="fe-page" style="display:none"></div>
+<div class="fe-xml" id="fe-xml" style="display:none"></div>
+<script src="render.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>

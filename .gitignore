@@ -1,0 +1,17 @@
+# Sistema operativo / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Pacchetti generati
+*.zip
+*.crx
+*.pem
+
+# Fatture reali: non caricarle mai nel repository.
+# Le fatture di esempio con dati inventati vanno in esempi/
+*.p7m
+fatture/
+private/

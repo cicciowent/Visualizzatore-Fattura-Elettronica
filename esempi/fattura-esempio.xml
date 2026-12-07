@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<p:FatturaElettronica xmlns:p="http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/v1.2" versione="FPR12">
+<FatturaElettronicaHeader>
+<DatiTrasmissione><IdTrasmittente><IdPaese>IT</IdPaese><IdCodice>01234567890</IdCodice></IdTrasmittente><ProgressivoInvio>00042</ProgressivoInvio><FormatoTrasmissione>FPR12</FormatoTrasmissione><CodiceDestinatario>ABC1234</CodiceDestinatario><ContattiTrasmittente><Telefono>0811234567</Telefono><Email>sdi@esempio.it</Email></ContattiTrasmittente></DatiTrasmissione>
+<CedentePrestatore><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>01234567890</IdCodice></IdFiscaleIVA><CodiceFiscale>RSSMRA70A01F839X</CodiceFiscale><Anagrafica><Nome>MARIO</Nome><Cognome>ROSSI</Cognome><Titolo>Avv.</Titolo><CodEORI>IT01234567890</CodEORI></Anagrafica><AlboProfessionale>Ordine Avvocati</AlboProfessionale><ProvinciaAlbo>NA</ProvinciaAlbo><NumeroIscrizioneAlbo>12345</NumeroIscrizioneAlbo><DataIscrizioneAlbo>2000-03-15</DataIscrizioneAlbo><RegimeFiscale>RF01</RegimeFiscale></DatiAnagrafici>
+<Sede><Indirizzo>Via Roma</Indirizzo><NumeroCivico>1</NumeroCivico><CAP>80100</CAP><Comune>NAPOLI</Comune><Provincia>NA</Provincia><Nazione>IT</Nazione></Sede>
+<IscrizioneREA><Ufficio>NA</Ufficio><NumeroREA>999999</NumeroREA><CapitaleSociale>10000.00</CapitaleSociale><SocioUnico>SU</SocioUnico><StatoLiquidazione>LN</StatoLiquidazione></IscrizioneREA>
+<Contatti><Telefono>081000000</Telefono><Email>studio@rossi.it</Email></Contatti><RiferimentoAmministrazione>AMM-01</RiferimentoAmministrazione></CedentePrestatore>
+<RappresentanteFiscale><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>09876543210</IdCodice></IdFiscaleIVA><Anagrafica><Denominazione>RAPPRESENTANZE SRL</Denominazione></Anagrafica></DatiAnagrafici></RappresentanteFiscale>
+<CessionarioCommittente><DatiAnagrafici><IdFiscaleIVA><IdPaese>DE</IdPaese><IdCodice>123456789</IdCodice></IdFiscaleIVA><Anagrafica><Denominazione>MUSTER GMBH</Denominazione></Anagrafica></DatiAnagrafici>
+<Sede><Indirizzo>Hauptstrasse</Indirizzo><NumeroCivico>5</NumeroCivico><CAP>10115</CAP><Comune>BERLIN</Comune><Nazione>DE</Nazione></Sede>
+<StabileOrganizzazione><Indirizzo>Via Milano</Indirizzo><NumeroCivico>8</NumeroCivico><CAP>20100</CAP><Comune>MILANO</Comune><Provincia>MI</Provincia><Nazione>IT</Nazione></StabileOrganizzazione>
+<RappresentanteFiscale><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>11122233344</IdCodice></IdFiscaleIVA><Denominazione>RAPP CLIENTE SRL</Denominazione></RappresentanteFiscale></CessionarioCommittente>
+</FatturaElettronicaHeader>
+<FatturaElettronicaBody>
+<DatiGenerali>
+<DatiGeneraliDocumento><TipoDocumento>TD24</TipoDocumento><Divisa>EUR</Divisa><Data>2026-11-30</Data><Numero>2026/100</Numero>
+<DatiRitenuta><TipoRitenuta>RT01</TipoRitenuta><ImportoRitenuta>208.00</ImportoRitenuta><AliquotaRitenuta>20.00</AliquotaRitenuta><CausalePagamento>A</CausalePagamento></DatiRitenuta>
+<DatiBollo><BolloVirtuale>SI</BolloVirtuale><ImportoBollo>2.00</ImportoBollo></DatiBollo>
+<DatiCassaPrevidenziale><TipoCassa>TC01</TipoCassa><AlCassa>4.00</AlCassa><ImportoContributoCassa>40.00</ImportoContributoCassa><ImponibileCassa>1000.00</ImponibileCassa><AliquotaIVA>22.00</AliquotaIVA><Ritenuta>SI</Ritenuta></DatiCassaPrevidenziale>
+<ScontoMaggiorazione><Tipo>SC</Tipo><Percentuale>0</Percentuale></ScontoMaggiorazione>
+<ImportoTotaleDocumento>1366.80</ImportoTotaleDocumento><Arrotondamento>0.00</Arrotondamento>
+<Causale>PRESTAZIONI PROFESSIONALI NOVEMBRE 2026</Causale><Art73>SI</Art73></DatiGeneraliDocumento>
+<DatiOrdineAcquisto><RiferimentoNumeroLinea>1</RiferimentoNumeroLinea><IdDocumento>ORD-55</IdDocumento><Data>2026-10-01</Data><NumItem>3</NumItem><CodiceCUP>CUP123</CodiceCUP><CodiceCIG>CIG456</CodiceCIG></DatiOrdineAcquisto>
+<DatiContratto><IdDocumento>CTR-9</IdDocumento><Data>2026-01-10</Data></DatiContratto>
+<DatiSAL><RiferimentoFase>2</RiferimentoFase></DatiSAL>
+<DatiDDT><NumeroDDT>DDT-77</NumeroDDT><DataDDT>2026-11-20</DataDDT><RiferimentoNumeroLinea>2</RiferimentoNumeroLinea></DatiDDT>
+<DatiTrasporto><DatiAnagraficiVettore><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>55566677788</IdCodice></IdFiscaleIVA><Anagrafica><Denominazione>CORRIERE SPA</Denominazione></Anagrafica></DatiAnagraficiVettore><MezzoTrasporto>Furgone</MezzoTrasporto><CausaleTrasporto>Vendita</CausaleTrasporto><NumeroColli>3</NumeroColli><UnitaMisuraPeso>kg</UnitaMisuraPeso><PesoLordo>25.50</PesoLordo><PesoNetto>22.00</PesoNetto><DataOraRitiro>2026-11-20T09:30:00</DataOraRitiro><TipoResa>DAP</TipoResa><IndirizzoResa><Indirizzo>Via Milano</Indirizzo><NumeroCivico>8</NumeroCivico><CAP>20100</CAP><Comune>MILANO</Comune><Provincia>MI</Provincia><Nazione>IT</Nazione></IndirizzoResa><DataOraConsegna>2026-11-21T15:00:00</DataOraConsegna></DatiTrasporto>
+<FatturaPrincipale><NumeroFatturaPrincipale>2026/90</NumeroFatturaPrincipale><DataFatturaPrincipale>2026-11-01</DataFatturaPrincipale></FatturaPrincipale>
+</DatiGenerali>
+<DatiBeniServizi>
+<DettaglioLinee><NumeroLinea>1</NumeroLinea><TipoCessionePrestazione>AC</TipoCessionePrestazione><CodiceArticolo><CodiceTipo>INT</CodiceTipo><CodiceValore>CONS-01</CodiceValore></CodiceArticolo><Descrizione>Consulenza legale</Descrizione><Quantita>10.00</Quantita><UnitaMisura>ore</UnitaMisura><DataInizioPeriodo>2026-11-01</DataInizioPeriodo><DataFinePeriodo>2026-11-30</DataFinePeriodo><PrezzoUnitario>100.00</PrezzoUnitario><ScontoMaggiorazione><Tipo>SC</Tipo><Percentuale>0</Percentuale></ScontoMaggiorazione><PrezzoTotale>1000.00</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA><Ritenuta>SI</Ritenuta><RiferimentoAmministrazione>RIGA-A</RiferimentoAmministrazione><AltriDatiGestionali><TipoDato>COMMESSA</TipoDato><RiferimentoTesto>X-12</RiferimentoTesto></AltriDatiGestionali></DettaglioLinee>
+<DettaglioLinee><NumeroLinea>2</NumeroLinea><Descrizione>Spese esenti art.15</Descrizione><PrezzoUnitario>50.00</PrezzoUnitario><PrezzoTotale>50.00</PrezzoTotale><AliquotaIVA>0.00</AliquotaIVA><Natura>N1</Natura></DettaglioLinee>
+<DatiRiepilogo><AliquotaIVA>22.00</AliquotaIVA><ImponibileImporto>1040.00</ImponibileImporto><Imposta>228.80</Imposta><EsigibilitaIVA>I</EsigibilitaIVA></DatiRiepilogo>
+<DatiRiepilogo><AliquotaIVA>0.00</AliquotaIVA><Natura>N1</Natura><ImponibileImporto>50.00</ImponibileImporto><Imposta>0.00</Imposta><RiferimentoNormativo>Escluse art.15 DPR 633/72</RiferimentoNormativo></DatiRiepilogo>
+</DatiBeniServizi>
+<DatiVeicoli><Data>2026-05-01</Data><TotalePercorso>1500 km</TotalePercorso></DatiVeicoli>
+<DatiPagamento><CondizioniPagamento>TP01</CondizioniPagamento>
+<DettaglioPagamento><Beneficiario>Mario Rossi</Beneficiario><ModalitaPagamento>MP05</ModalitaPagamento><DataRiferimentoTerminiPagamento>2026-11-30</DataRiferimentoTerminiPagamento><GiorniTerminiPagamento>30</GiorniTerminiPagamento><DataScadenzaPagamento>2026-12-30</DataScadenzaPagamento><ImportoPagamento>578.40</ImportoPagamento><IstitutoFinanziario>BANCA ESEMPIO</IstitutoFinanziario><IBAN>IT60X0542811101000000123456</IBAN><BIC>BPMOIT22</BIC><ScontoPagamentoAnticipato>10.00</ScontoPagamentoAnticipato><DataLimitePagamentoAnticipato>2026-12-10</DataLimitePagamentoAnticipato><PenalitaPagamentiRitardati>20.00</PenalitaPagamentiRitardati><DataDecorrenzaPenale>2027-01-15</DataDecorrenzaPenale><CodicePagamento>PAG-1</CodicePagamento></DettaglioPagamento>
+<DettaglioPagamento><ModalitaPagamento>MP01</ModalitaPagamento><DataScadenzaPagamento>2027-01-30</DataScadenzaPagamento><ImportoPagamento>578.40</ImportoPagamento><CognomeQuietanzante>BIANCHI</CognomeQuietanzante><NomeQuietanzante>LUCA</NomeQuietanzante><CFQuietanzante>BNCLCU80A01F839Y</CFQuietanzante></DettaglioPagamento>
+</DatiPagamento>
+<Allegati><NomeAttachment>fattura.pdf</NomeAttachment><AlgoritmoCompressione>ZIP</AlgoritmoCompressione><FormatoAttachment>PDF</FormatoAttachment><DescrizioneAttachment>Copia di cortesia</DescrizioneAttachment><Attachment>SGVsbG8=</Attachment></Allegati>
+</FatturaElettronicaBody>
+</p:FatturaElettronica>
