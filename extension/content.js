@@ -62,6 +62,17 @@
   const page = body.querySelector('#fe-page');
   const xmlBox = body.querySelector('#fe-xml');
 
+  // Alcuni siti aprono l'XML in modalita' "sandbox": la pagina non puo' scaricare file ne' stampare.
+  // In quel caso download e stampa passano da una scheda dell'estensione.
+  const sandboxed = window.origin === 'null';
+  const toB64 = str => { const u = new TextEncoder().encode(str); let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
+  const openAttachment = (name, b64, url, mime, isPdf) => {
+    if (!isPdf && !sandboxed) {               // download normale
+      const a = mk('a', { href: url, download: name }); body.appendChild(a); a.click(); a.remove(); return;
+    }
+    try { chrome.runtime.sendMessage({ type: 'fe-open-attachment', name, mime, b64 }); }
+    catch (e) { alert('Impossibile aprire l\'allegato: ' + e.message); }
+  };
   let style = 'asso', logos = {};
   const key = R.cedenteKey(xmlDoc);
   const styleBtn = body.querySelector('#fe-style');
@@ -76,7 +87,7 @@
     logoBtn.textContent = logos[key] ? 'Cambia logo' : 'Aggiungi logo';
     try {
       importHtml(page, style === 'asso' ? R.renderAsso(xmlDoc) : R.render(xmlDoc, { logo: logos[key], logoSlot: true }));
-      R.bindAttachments(page);
+      R.bindAttachments(page, { open: openAttachment });
       const x = page.querySelector('.logo-x');
       if (x) x.addEventListener('click', () => { delete logos[key]; saveLogos(); draw(); });
       page.querySelectorAll('.logo-add').forEach(b => b.addEventListener('click', addLogo));
@@ -99,8 +110,15 @@
     page.style.display = showXml ? 'none' : '';
     e.target.textContent = showXml ? 'Mostra fattura' : 'Mostra XML';
   });
-  body.querySelector('#fe-print').addEventListener('click', () => window.print());
+  body.querySelector('#fe-print').addEventListener('click', () => {
+    if (!sandboxed) return window.print();
+    chrome.runtime.sendMessage({ type: 'fe-open-viewer', name: fileName, xml: xmlString, print: true });
+  });
   body.querySelector('#fe-dl').addEventListener('click', () => {
+    if (sandboxed) {
+      chrome.runtime.sendMessage({ type: 'fe-open-attachment', name: fileName, mime: 'application/xml', b64: toB64('<?xml version="1.0" encoding="UTF-8"?>\n' + xmlString) });
+      return;
+    }
     const url = URL.createObjectURL(new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + xmlString], { type: 'application/xml' }));
     const a = mk('a', { href: url, download: fileName });
     body.appendChild(a); a.click(); a.remove();

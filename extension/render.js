@@ -477,20 +477,34 @@
   }
 
   /* Gestione click su allegati (base64 -> download) */
-  function bindAttachments(rootEl) {
+  function b64ToBytes(b64) {
+    const bin = atob(b64);
+    const u = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return u;
+  }
+
+  /* Allegati: ogni link diventa un vero link di download (funziona anche con
+     "Salva link con nome"). opts.open: gestisce tutti gli allegati (pagine dell'estensione);
+     opts.openPdf: gestisce solo i PDF (anteprime dei portali). */
+  function bindAttachments(rootEl, opts) {
+    opts = opts || {};
     rootEl.querySelectorAll('a.att').forEach(a => {
+      const name = a.dataset.name || 'allegato', mime = a.dataset.mime || 'application/octet-stream', b64 = a.dataset.b64 || '';
+      const isPdf = mime === 'application/pdf';
+      let url = null;
+      try {
+        if (b64) {
+          url = URL.createObjectURL(new Blob([b64ToBytes(b64)], { type: mime }));
+          a.setAttribute('href', url);
+          a.setAttribute('download', name);
+        }
+      } catch (err) { url = null; }
+      a.title = !url ? 'Allegato vuoto o non valido' : isPdf ? 'Apri la copia PDF in una nuova scheda' : 'Scarica l\'allegato';
       a.addEventListener('click', e => {
-        e.preventDefault();
-        try {
-          const bin = atob(a.dataset.b64);
-          const bytes = new Uint8Array(bin.length);
-          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-          const url = URL.createObjectURL(new Blob([bytes], { type: a.dataset.mime }));
-          const dl = document.createElementNS('http://www.w3.org/1999/xhtml', 'a');
-          dl.href = url; dl.download = a.dataset.name;
-          document.body.appendChild(dl); dl.click(); dl.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 10000);
-        } catch (err) { alert('Allegato non valido: ' + err.message); }
+        if (!url) { e.preventDefault(); alert('Allegato vuoto o non valido.'); return; }
+        if (opts.open) { e.preventDefault(); opts.open(name, b64, url, mime, isPdf); }
+        else if (isPdf && opts.openPdf) { e.preventDefault(); opts.openPdf(name, b64, url); }
       });
     });
   }

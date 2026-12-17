@@ -78,7 +78,13 @@
     page.className = 'fe-page';
     page.innerHTML = inner;
     wrap.appendChild(page);
-    R.bindAttachments(page);
+    R.bindAttachments(page, {
+      openPdf: (name, b64, url) => {
+        if (!window.open(url, '_blank')) {           // popup bloccato: scarica il file
+          const d = doc.createElement('a'); d.href = url; d.download = name; d.click();
+        }
+      }
+    });
     adoptCss(doc);
     return wrap;
   }

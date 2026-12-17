@@ -31,7 +31,7 @@
     $('fe-logo').style.display = style === 'asso' ? 'none' : '';
     $('fe-logo').textContent = logos[key] ? 'Cambia logo' : 'Aggiungi logo';
     page.innerHTML = style === 'asso' ? R.renderAsso(currentDoc) : R.render(currentDoc, { logo: logos[key], logoSlot: true });
-    R.bindAttachments(page);
+    R.bindAttachments(page, { open: (name, b64, url, mime) => chrome.runtime.sendMessage({ type: 'fe-open-attachment', name, mime, b64 }) });
     const x = page.querySelector('.logo-x');
     if (x) x.addEventListener('click', () => { delete logos[key]; saveLogos(); draw(); });
     page.querySelectorAll('.logo-add').forEach(b => b.addEventListener('click', addLogo));
@@ -89,6 +89,16 @@
     } catch (e) {
       alert('Impossibile aprire "' + file.name + '":\n' + e.message);
     }
+  }
+
+  // Fattura passata da una pagina "sandbox" (es. per stamparla)
+  const hv = /^#v=([\w-]+)$/.exec(location.hash);
+  if (hv) {
+    chrome.runtime.sendMessage({ type: 'fe-get-viewer', id: hv[1] }, d => {
+      if (!d) return;
+      try { show(d.name, d.xml); if (d.print) setTimeout(() => window.print(), 400); }
+      catch (e) { alert('Impossibile aprire la fattura: ' + e.message); }
+    });
   }
 
   for (const id of ['file', 'file2']) $(id).addEventListener('change', e => { if (e.target.files[0]) open(e.target.files[0]); e.target.value = ''; });

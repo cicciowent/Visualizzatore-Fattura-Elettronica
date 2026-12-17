@@ -33,7 +33,7 @@ Questa estensione risolve entrambi i casi.
   - documenti collegati (ordini, contratti, convenzioni, ricezioni, DDT, CIG/CUP, fattura principale);
   - SAL, dati di trasporto e dati veicoli;
   - pagamenti con IBAN, scadenze, sconti e penali;
-  - allegati scaricabili con un clic.
+  - allegati: la **copia di cortesia PDF si apre in una nuova scheda**, gli altri allegati si scaricano con un clic.
 
   Gli elementi non previsti dallo schema compaiono comunque in una sezione *"Altri dati"*.
 - **Decodifica dei codici**: TD01, RF01, MP05, N3.1, RT04, TC22 e così via compaiono con la loro descrizione.
@@ -62,6 +62,7 @@ Sostituisci il contenuto della cartella `extension` e premi **Ricarica** sull'es
 | Cambiare stile | Pulsante *Stile moderno* / *Stile classico* in alto |
 | Logo | Stile moderno → *Aggiungi logo* o il riquadro tratteggiato |
 | Stampa o PDF | *Stampa / PDF*, poi scegli "Salva come PDF" come destinazione |
+| Copia di cortesia allegata | Clic sul nome del PDF nella sezione *Allegati*: si apre in una nuova scheda |
 
 ## Privacy
 
@@ -76,6 +77,9 @@ L'unico permesso richiesto è `storage`, che serve a ricordare lo stile scelto e
 | `extension/content.js` | Sui documenti XML di fattura sostituisce la vista ad albero di Chrome |
 | `extension/xslt-shim.js` | Nelle pagine dei portali fornisce un sostituto di `XSLTProcessor`. Si attiva solo se il browser non lo ha più e solo per le FatturaElettronica: non esegue XSLT generico |
 | `extension/viewer.html` / `viewer.js` | Pagina per aprire file `.xml` e `.p7m` (estrazione dell'XML dalla busta CAdES) |
+| `extension/attachment.html` / `attachment.js` | Scheda dell'estensione che mostra gli allegati PDF e scarica gli altri |
+
+Alcuni portali aprono l'XML in modalità *sandbox*, che impedisce alla pagina di scaricare file e di stampare. In quel caso l'estensione fa passare download, allegati e stampa da una propria scheda.
 
 ## Limiti noti
 

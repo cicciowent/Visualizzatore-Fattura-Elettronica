@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Visualizzatore Fattura Elettronica",
-  "version": "1.5.0",
+  "version": "1.6.1",
   "description": "Mostra le fatture elettroniche XML (FatturaPA) in formato leggibile, senza bisogno del foglio di stile XSLT.",
   "author": "Francesco Ventura",
   "icons": {
